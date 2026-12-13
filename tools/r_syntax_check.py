@@ -29,6 +29,7 @@ BASE_FUNCS = {
     "match.arg", "isTRUE", "inherits", "tryCatch", "conditionMessage",
     "return", "invisible", "rm", "nrow", "ncol", "is.character", "is.na",
     "unique", "plot", "barplot", "abline", "text", "points", "lines",
+    "is.null", "missing", "as.numeric", "paste0", "t",
 }
 
 MULTI_OPS = ["<<-", "->>", "<-", "->", "==", "!=", "<=", ">=", "&&", "||",
