@@ -35,12 +35,25 @@ rm(.test_args, .test_file, .f)
 .check("extinction coefficient of W-only peptide", extinction_coefficient("WW") == 11000)
 .check("aliphatic index of AAAA == 100", abs(aliphatic_index("AAAA") - 100) < 1e-9)
 .check("NW self-alignment identity 100%", nw_align("DRVYIHPF", "DRVYIHPF")$identity_pct == 100)
+.check("identity is intermediate when mismatches align, ACD vs ACG ~ 66.67%",
+       abs(nw_align("ACD", "ACG")$identity_pct - 200 / 3) < 1e-9)
+.check("identity 75% for AAAA vs AAGA", abs(nw_align("AAAA", "AAGA")$identity_pct - 75) < 1e-9)
+.check("SW local alignment identity 100% for EFG motif", sw_align("ACDEFG", "XXEFGYY")$identity_pct == 100)
 .check("NW score of identical tripeptide == 3 * match", nw_align("ACD", "ACD")$score == 6)
 .check("NW aligns angiotensin II vs III with gaps", {
   aln <- nw_align("DRVYIHPF", "RVYIHPFHL")
   aln$identity_pct > 80 && nchar(aln$aligned_a) == nchar(aln$aligned_b)
 })
 .check("SW finds local motif EFG in XXEFGYY", sw_align("ACDEFG", "XXEFGYY")$aligned_a == "EFG")
+.check("BLOSUM62 symmetric", all(BLOSUM62 == t(BLOSUM62)))
+.check("BLOSUM62 diagonal A-A=4, C-C=9, W-W=11", BLOSUM62["A", "A"] == 4 && BLOSUM62["C", "C"] == 9 && BLOSUM62["W", "W"] == 11)
+.check("BLOSUM62 known pairs A-R=-1, W-Y=2, D-E=2", BLOSUM62["A", "R"] == -1 && BLOSUM62["W", "Y"] == 2 && BLOSUM62["D", "E"] == 2)
+.check("NW blosum62 score of ACD vs ACD == 19 (4+9+6)", nw_align("ACD", "ACD", scoring = "blosum62")$score == 19)
+.check("SW blosum62 finds EFG with score 17 (5+6+6)", {
+  aln <- sw_align("ACDEFG", "XXEFGYY", scoring = "blosum62")
+  aln$aligned_a == "EFG" && aln$score == 17
+})
+.check("default gap for blosum62 is -8", nw_align("AA", "A", scoring = "blosum62")$score == 4 - 8)
 .check("invalid sequence rejected", inherits(tryCatch(validate_sequence("ABZ"), error = function(e) e), "error"))
 
 .tmp_db <- file.path(tempdir(), "peptides_test.csv")
@@ -61,6 +74,10 @@ if (file.exists(.tmp_db)) file.remove(.tmp_db)
 })
 file.remove(.tmp_db)
 
+.check("shipped CSV parses to 3 columns x 10 rows", {
+  raw <- db_load()
+  ncol(raw) == 3 && nrow(raw) == 10 && all(c("name", "sequence", "note") %in% names(raw))
+})
 .check("db_property_table covers all prefilled peptides", {
   db_init()
   nrow(db_property_table()) == nrow(db_list())

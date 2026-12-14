@@ -55,9 +55,17 @@ run_app <- function() {
       a <- trimws(readline("First peptide (name or sequence): "))
       b <- trimws(readline("Second peptide (name or sequence): "))
       method <- trimws(readline("Method [global/local]: "))
+      scoring <- tolower(trimws(readline("Scoring [simple/blosum62]: ")))
+      if (!scoring %in% c("simple", "blosum62")) scoring <- "simple"
+      gap_in <- trimws(readline("Gap penalty (blank for default): "))
+      gap <- if (gap_in == "") NULL else as.numeric(gap_in)
       seq_a <- tryCatch(db_get(a)$sequence, error = function(e) a)
       seq_b <- tryCatch(db_get(b)$sequence, error = function(e) b)
-      aln <- if (tolower(method) == "local") sw_align(seq_a, seq_b) else nw_align(seq_a, seq_b)
+      aln <- if (tolower(method) == "local") {
+        sw_align(seq_a, seq_b, scoring = scoring, gap = gap)
+      } else {
+        nw_align(seq_a, seq_b, scoring = scoring, gap = gap)
+      }
       cat(aln$aligned_a, "\n", aln$aligned_b, "\n")
       cat("score:", aln$score, " identity:", round(aln$identity_pct, 1), "%\n")
     } else if (choice == "5") {
