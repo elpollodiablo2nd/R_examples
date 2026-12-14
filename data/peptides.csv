@@ -1,11 +1,11 @@
 name,sequence,note
-Oxytocin,CYIQNCPLG,9 aa\, 1 disulfide (Cys1-Cys6)\, posterior pituitary hormone
-Vasopressin,CYFQNCPRG,9 aa\, 1 disulfide (Cys1-Cys6)\, antidiuretic hormone
-Bradykinin,RPPGFSPFR,9 aa\, pro-inflammatory nonapeptide
-Angiotensin_II,DRVYIHPF,8 aa\, vasoactive octapeptide
-Substance_P,RPKPQQFFGLM,11 aa\, tachykinin neuropeptide
-Glucagon,HSQGTFTSDYSKYLDSRRAQDFVQWLMNT,29 aa\, pancreatic hormone
-Somatostatin_14,AGCKNFFWKTFTSC,14 aa\, 1 disulfide (Cys3-Cys14)\, hypothalamic hormone
-Melittin,GIGAVLKVLTTGLPALISWIKRKRQQ,26 aa\, bee venom peptide\, C-terminally amidated
-Insulin_A_chain,GIVEQCCTSICSLYQLENYCN,21 aa\, insulin A chain\, acidic
-Insulin_B_chain,FVNQHLCGSHLVEALYLVCGERGFFYTPKT,30 aa\, insulin B chain
+Oxytocin,CYIQNCPLG,"9 aa, 1 disulfide (Cys1-Cys6), posterior pituitary hormone"
+Vasopressin,CYFQNCPRG,"9 aa, 1 disulfide (Cys1-Cys6), antidiuretic hormone"
+Bradykinin,RPPGFSPFR,"9 aa, pro-inflammatory nonapeptide"
+Angiotensin_II,DRVYIHPF,"8 aa, vasoactive octapeptide"
+Substance_P,RPKPQQFFGLM,"11 aa, tachykinin neuropeptide"
+Glucagon,HSQGTFTSDYSKYLDSRRAQDFVQWLMNT,"29 aa, pancreatic hormone"
+Somatostatin_14,AGCKNFFWKTFTSC,"14 aa, 1 disulfide (Cys3-Cys14), hypothalamic hormone"
+Melittin,GIGAVLKVLTTGLPALISWIKRKRQQ,"26 aa, bee venom peptide, C-terminally amidated"
+Insulin_A_chain,GIVEQCCTSICSLYQLENYCN,"21 aa, insulin A chain, acidic"
+Insulin_B_chain,FVNQHLCGSHLVEALYLVCGERGFFYTPKT,"30 aa, insulin B chain"
