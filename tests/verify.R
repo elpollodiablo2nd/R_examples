@@ -70,6 +70,10 @@ if (file.exists(.tmp_db)) file.remove(.tmp_db)
 })
 file.remove(.tmp_db)
 
+.check("shipped CSV parses to 3 columns x 10 rows", {
+  raw <- db_load()
+  ncol(raw) == 3 && nrow(raw) == 10 && all(c("name", "sequence", "note") %in% names(raw))
+})
 .check("db_property_table covers all prefilled peptides", {
   db_init()
   nrow(db_property_table()) == nrow(db_list())
