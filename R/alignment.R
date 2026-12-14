@@ -74,8 +74,10 @@ nw_align <- function(a, b, scoring = c("simple", "blosum62"), match = 2, mismatc
   }
   aligned_a <- paste(aa, collapse = "")
   aligned_b <- paste(bb, collapse = "")
-  cols <- aligned_a != "-" & aligned_b != "-"
-  identity_pct <- if (any(cols)) 100 * mean(aligned_a[cols] == aligned_b[cols]) else 0
+  aa_chr <- strsplit(aligned_a, "")[[1]]
+  bb_chr <- strsplit(aligned_b, "")[[1]]
+  cols <- aa_chr != "-" & bb_chr != "-"
+  identity_pct <- if (any(cols)) 100 * mean(aa_chr[cols] == bb_chr[cols]) else 0
   list(score = d[m + 1, n + 1], aligned_a = aligned_a, aligned_b = aligned_b, identity_pct = identity_pct)
 }
 
@@ -119,8 +121,10 @@ sw_align <- function(a, b, scoring = c("simple", "blosum62"), match = 2, mismatc
   }
   aligned_a <- paste(aa, collapse = "")
   aligned_b <- paste(bb, collapse = "")
-  cols <- aligned_a != "-" & aligned_b != "-"
-  identity_pct <- if (any(cols)) 100 * mean(aligned_a[cols] == aligned_b[cols]) else 0
+  aa_chr <- strsplit(aligned_a, "")[[1]]
+  bb_chr <- strsplit(aligned_b, "")[[1]]
+  cols <- aa_chr != "-" & bb_chr != "-"
+  identity_pct <- if (any(cols)) 100 * mean(aa_chr[cols] == bb_chr[cols]) else 0
   list(score = best, aligned_a = aligned_a, aligned_b = aligned_b, identity_pct = identity_pct)
 }
 
