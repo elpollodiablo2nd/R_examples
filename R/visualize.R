@@ -19,9 +19,9 @@ charge_curve <- function(sequence, pH_range = c(0, 14), step = 0.1) {
 
 db_property_table <- function(path = PEPTIDE_DB_PATH) {
   db <- db_list(path)
-  do.call(rbind, lapply(db$sequence, function(s) {
-    p <- peptide_properties(s)
-    p$name <- db$name[match(s, db$sequence)]
+  do.call(rbind, lapply(seq_len(nrow(db)), function(i) {
+    p <- peptide_properties(db$sequence[i])
+    p$name <- db$name[i]
     p[, c("name", setdiff(names(p), "name"))]
   }))
 }

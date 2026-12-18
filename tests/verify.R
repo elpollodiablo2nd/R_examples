@@ -40,7 +40,7 @@ rm(.test_args, .test_file, .f)
   aln <- nw_align("DRVYIHPF", "RVYIHPFHL")
   aln$identity_pct > 80 && nchar(aln$aligned_a) == nchar(aln$aligned_b)
 })
-.check("SW finds local motif EFG in XXEFGYY", sw_align("ACDEFG", "XXEFGYY")$aligned_a == "EFG")
+.check("SW finds local motif EFG in GGEFGAA", sw_align("ACDEFG", "GGEFGAA")$aligned_a == "EFG")
 .check("invalid sequence rejected", inherits(tryCatch(validate_sequence("ABZ"), error = function(e) e), "error"))
 
 .tmp_db <- file.path(tempdir(), "peptides_test.csv")
