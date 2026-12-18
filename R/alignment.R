@@ -25,10 +25,10 @@ nw_align <- function(a, b, match = 2, mismatch = -1, gap = -2) {
       aa <- c("-", aa); bb <- c(bi[j], bb); j <- j - 1
     }
   }
+  cols <- aa != "-" & bb != "-"
+  identity_pct <- if (any(cols)) 100 * mean(aa[cols] == bb[cols]) else 0
   aligned_a <- paste(aa, collapse = "")
   aligned_b <- paste(bb, collapse = "")
-  cols <- aligned_a != "-" & aligned_b != "-"
-  identity_pct <- if (any(cols)) 100 * mean(aligned_a[cols] == aligned_b[cols]) else 0
   list(score = d[m + 1, n + 1], aligned_a = aligned_a, aligned_b = aligned_b, identity_pct = identity_pct)
 }
 
@@ -67,10 +67,10 @@ sw_align <- function(a, b, match = 2, mismatch = -1, gap = -2) {
       aa <- c("-", aa); bb <- c(bi[j], bb); j <- j - 1
     }
   }
+  cols <- aa != "-" & bb != "-"
+  identity_pct <- if (any(cols)) 100 * mean(aa[cols] == bb[cols]) else 0
   aligned_a <- paste(aa, collapse = "")
   aligned_b <- paste(bb, collapse = "")
-  cols <- aligned_a != "-" & aligned_b != "-"
-  identity_pct <- if (any(cols)) 100 * mean(aligned_a[cols] == aligned_b[cols]) else 0
   list(score = best, aligned_a = aligned_a, aligned_b = aligned_b, identity_pct = identity_pct)
 }
 
